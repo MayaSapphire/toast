@@ -30,6 +30,7 @@ export default function EditScreen() {
   const [taskStartDate, setTaskStartDate] = React.useState<Date>(currentTask?.startDate ?? new Date());
   const [taskEndDate, setTaskEndDate] = React.useState<Date>(currentTask?.endDate ?? new Date());
   const [urgencyChangeRate, setUrgencyChangeRate] = React.useState(currentTask?.urgencyChangeRate ?? 0);
+  const [taskCategory, setTaskCategory] = React.useState(currentTask?.category ?? '');
 
 
 
@@ -47,6 +48,7 @@ export default function EditScreen() {
         currentTask.startDate,
         currentTask.endDate,
         currentTask.urgencyChangeRate ?? 0,
+        currentTask.category,
       );
       updateTask(updatedTask);
     }
@@ -66,6 +68,7 @@ export default function EditScreen() {
         currentTask.startDate,
         currentTask.endDate,
         currentTask.urgencyChangeRate ?? 0,
+        currentTask.category,
       );
       updateTask(updatedTask);
     }
@@ -85,6 +88,7 @@ export default function EditScreen() {
         currentTask.startDate,
         currentTask.endDate,
         currentTask.urgencyChangeRate ?? 0,
+        currentTask.category,
       );
       updateTask(updatedTask);
     }
@@ -104,6 +108,7 @@ export default function EditScreen() {
         currentTask.startDate,
         currentTask.endDate,
         value,
+        currentTask.category,
       );
       updateTask(updatedTask);
     }
@@ -123,6 +128,7 @@ export default function EditScreen() {
         currentTask.startDate,
         currentTask.endDate,
         currentTask.urgencyChangeRate ?? 0,
+        currentTask.category,
       );
       updateTask(updatedTask);
     }
@@ -142,6 +148,7 @@ export default function EditScreen() {
         value,
         currentTask.endDate,
         currentTask.urgencyChangeRate ?? 0,
+        currentTask.category,
       );
       updateTask(updatedTask);
     }
@@ -161,6 +168,7 @@ export default function EditScreen() {
         currentTask.startDate,
         value,
         currentTask.urgencyChangeRate ?? 0,
+        currentTask.category,
       );
       updateTask(updatedTask);
     }
@@ -178,6 +186,7 @@ export default function EditScreen() {
       currentTask.startDate,
       currentTask.endDate,
       currentTask.urgencyChangeRate ?? 0,
+      currentTask.category,
     );
     updateTask(completedTask);
     router.back();
@@ -201,6 +210,7 @@ export default function EditScreen() {
       taskStartDate,
       taskEndDate,
       currentTask?.urgencyChangeRate ?? 0,
+      taskCategory,
     );
     updateTask(updatedTask);
     router.back();
@@ -218,34 +228,50 @@ export default function EditScreen() {
       }}>
         <ScrollView
           style={{
-            padding: 10,
-            paddingTop: 30,
+        padding: 10,
           }}
           contentContainerStyle={{
             paddingBottom: 50,
           }}>
+          <Text style={styles.titleText}>Task Name</Text>
           <TextInput
-          placeholder="Task name"
-          value={taskName}
-          onChangeText={setTaskName}
-          style={{
-            height: 60,
-            padding: 5,
-            marginHorizontal: 8,
-            borderWidth: 3,
-            borderRadius: 10,
-            fontSize:20,
-            color: 'black',
-          }}
-        />
+            placeholder="Task name"
+            value={taskName}
+            onChangeText={setTaskName}
+            style={{
+              height: 60,
+              padding: 5,
+              marginHorizontal: 8,
+              borderWidth: 3,
+              borderRadius: 10,
+              fontSize:20,
+              color: 'black',
+            }}
+          />
+          <Text style={styles.titleText}>Task Category</Text>
+          <TextInput
+            placeholder="Task category"
+            value={taskCategory}
+            onChangeText={setTaskCategory}
+            style={{
+              height: 60,
+              padding: 5,
+              marginHorizontal: 8,
+              borderWidth: 3,
+              borderRadius: 10,
+              fontSize:20,
+              color: 'black',
+            }}
+          />
 
         <Text style={styles.titleText}>
           Task Importance
         </Text>
         <View style={{flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 10}}>
-          <Button color="purple" onPress={() => setImportance(0.25)} title="Low" />
-          <Button color="purple" onPress={() => setImportance(0.5)} title="Medium" />
-          <Button color="purple" onPress={() => setImportance(0.75)} title="High" />
+          <Button color="purple" onPress={() => setImportance(0)} title="0%" />
+          <Button color="purple" onPress={() => setImportance(0.33)} title="33%" />
+          <Button color="purple" onPress={() => setImportance(0.66)} title="66%" />
+          <Button color="purple" onPress={() => setImportance(1)} title="100%" />
         </View>
 
         <PurpleSlider
@@ -278,9 +304,10 @@ export default function EditScreen() {
 
           <View>
             <View style={{flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 10, paddingTop: 15}}>
-              <Button color="purple" onPress={() => setUrgency(0.25)} title="Low" />
-              <Button color="purple" onPress={() => setUrgency(0.5)} title="Medium" />
-              <Button color="purple" onPress={() => setUrgency(0.75)} title="High" />
+              <Button color="purple" onPress={() => setUrgency(0)} title="0%" />
+              <Button color="purple" onPress={() => setUrgency(0.33)} title="33%" />
+              <Button color="purple" onPress={() => setUrgency(0.66)} title="66%" />
+              <Button color="purple" onPress={() => setUrgency(1)} title="100%" />
             </View>
             <PurpleSlider
               value={urgency}
@@ -335,9 +362,10 @@ export default function EditScreen() {
           Task Energy
         </Text>
         <View style={{flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 10}}>
-            <Button color="purple" onPress={() => setTaskEnergy(0.25)} title="Low" />
-            <Button color="purple" onPress={() => setTaskEnergy(0.5)} title="Medium" />
-            <Button color="purple" onPress={() => setTaskEnergy(0.75)} title="High" />
+            <Button color="purple" onPress={() => setTaskEnergy(0)} title="0%" />
+            <Button color="purple" onPress={() => setTaskEnergy(0.25)} title="25%" />
+            <Button color="purple" onPress={() => setTaskEnergy(0.5)} title="50%" />
+            <Button color="purple" onPress={() => setTaskEnergy(0.75)} title="75%" />
         </View>
 
         <PurpleSlider

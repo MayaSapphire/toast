@@ -1,30 +1,31 @@
-import { Double } from "react-native/Libraries/Types/CodegenTypes";
-
 export class Task {
-   
+
   public id: number = 0;
   public name: string = "";
-  public importance: Double = 0;
-  public urgency: Double = 0;
-  public energy: Double = 0;
+  public category: string = "";
+  public importance: number = 0;
+  public urgency: number = 0;
+  public energy: number = 0;
   public isCompleted: boolean = false;
   public urgencyType: string = "";
   public startDate: Date = new Date();
   public endDate: Date = new Date();
-  public urgencyChangeRate: Double = 0 ;
+  public urgencyChangeRate: number = 0;
 
-  constructor(id: number, 
-    name: string, 
-    importance: Double, 
-    urgency: Double, 
-    energy: Double, 
-    isCompleted: boolean, 
-    urgencyType: string, 
-    startDate: Date, 
-    endDate: Date, 
-    urgencyChangeRate: Double) {
+  constructor(id: number,
+    name: string,
+    importance: number,
+    urgency: number,
+    energy: number,
+    isCompleted: boolean,
+    urgencyType: string,
+    startDate: Date,
+    endDate: Date,
+    urgencyChangeRate: number,
+    category: string = '') {
     this.id = id;
     this.name = name;
+    this.category = category;
     this.importance = importance;
     this.urgency = urgency;
     this.energy = energy;
@@ -37,6 +38,7 @@ export class Task {
   
   public updateTask(updatedTask: Task) {
     this.name = updatedTask.name;
+    this.category = updatedTask.category;
     this.importance = updatedTask.importance;
     this.urgency = updatedTask.urgency;
     this.energy = updatedTask.energy;
@@ -77,5 +79,9 @@ export class Task {
 
   public setUrgencyChangeRate(value: number) {
     this.urgencyChangeRate = value;
+  }
+
+  public setCategory(value: string) {
+    this.category = value;
   }
 }

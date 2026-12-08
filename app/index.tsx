@@ -4,14 +4,14 @@ import {
   StyleSheet,
   Switch,
   Text,
-  View
+  View,
+  Button
 } from 'react-native';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import PurpleSlider from '../components/PurpleSlider';
 import { useRouter } from 'expo-router';
-import { Button } from 'react-native';
 
 import TaskComponent from '../components/task';
 import { useEnergy } from '../contexts/EnergyContext';
@@ -37,7 +37,7 @@ export default function HomeScreen () {
 
   getPersistentData('taskList');
 
-  var doableTasks = getDoableTasks(tasks, energy, showingAllTasks);
+  let doableTasks = getDoableTasks(tasks, energy, showingAllTasks);
   return (
     <View style={{flex:1}}>
 
@@ -166,7 +166,7 @@ function getDoableTasks (tasks: Task[], energy: number, showingAllTasks: boolean
   if (showingAllTasks) {
     return tasks;
   }
-  var doableTasks: Task[] = [];
+  let doableTasks: Task[] = [];
   for (let task of tasks) {
     if (task.energy <= energy) {
       doableTasks.push(task);

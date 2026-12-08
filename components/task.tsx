@@ -36,7 +36,10 @@ const TaskComponent = ({ task }: { task: Task }) => {
       onLongPress={deleteTask}
       onPress={() => router.push(`/edit?id=${task.id}`)}
     >
-      <Text style={styles.titleText}>{task.name}</Text>
+      <View style={styles.titleRow}>
+        <Text style={styles.titleText}>{task.name}</Text>
+        <Text style={styles.categoryText}>{task.category}</Text>
+      </View>
       <View style={{flexDirection: 'column', justifyContent: 'space-between', paddingRight: 20, paddingLeft: 20}}>
         <View style={{flexDirection: 'row',}}>
           <View style={{width:75}}>
@@ -107,6 +110,17 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: 'gray',
     textAlign: 'right',
+  },
+  categoryText: {
+    color: 'black',
+    marginLeft: 10,
+    textAlign: 'left',
+  },
+  titleRow: {
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    width: '100%',
+    alignItems: 'center',
   },
 });
 
